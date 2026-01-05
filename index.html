@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HFF GAMERS - O Portal Exclusivo de Apostas em Free Fire</title>
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==================== 1. VARIÁVEIS DE TEMA ==================== */
+        :root {
+            --cor-primaria: #f9fafb;
+            --cor-secundaria: #DC2626;
+            --cor-secundaria-escura: #991b1b;
+            --cor-fundo-claro: #0f172a;
+            --cor-fundo-card: #1e293b;
+            --cor-ouro: #FACC15;
+            --cor-ouro-escuro: #d97706;
+            --cor-fundo-escuro: #000000;
+            --cor-sucesso: #10b981;
+            --gradiente-fogo: linear-gradient(135deg, #DC2626, #FF4500, #FACC15);
+            --sombra-glow: 0 0 15px rgba(220, 38, 38, 0.7);
+        }
+        
+        /* ==================== 2. ESTILO BASE E BACKGROUND ==================== */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cor-fundo-claro);
+            color: var(--cor-primaria);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(220, 38, 38, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 85% 30%, rgba(250, 204, 21, 0.1) 0%, transparent 20%),
+                repeating-linear-gradient(
+                    -45deg, 
+                    var(--cor-fundo-claro), 
+                    var(--cor-fundo-claro) 2px, 
+                    #0c1322 2px, 
+                    #0c1322 4px
+                );
+        }
+        
+        /* ==================== 3. COMPONENTES: TITULOS E CARDS ==================== */
+        .title-glow {
+            color: var(--cor-secundaria);
+            text-shadow: 0 0 10px rgba(220, 38, 38, 0.9), 0 0 20px rgba(255, 69, 0, 0.7);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .title-glow::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradiente-fogo);
+            border-radius: 3px;
+        }
+
+        /* Container de Conteúdo com Borda Dupla (Visual eSports) */
+        .content-card {
+            background-color: var(--cor-fundo-card);
+            border-radius: 15px;
+            border: 2px solid var(--cor-secundaria);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradiente-fogo);
+        }
+        
+        .content-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7), var(--sombra-glow);
+            transform: translateY(-5px);
+        }
+        
+        .badge-premium {
+            background: var(--gradiente-fogo);
+            color: white;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 10;
+        }
+
+        /* ==================== 4. NAV/CAROUSEL/FOOTER ==================== */
+        .navbar-dark {
+            background-color: rgba(0, 0, 0, 0.9) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+        }
+        
+        .navbar-dark .nav-link {
+            position: relative;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .navbar-dark .nav-link:hover, .dropdown-item:hover {
+            color: var(--cor-ouro) !important;
+            background-color: rgba(220, 38, 38, 0.1);
+        }
+        
+        .navbar-dark .nav-link.active {
+            color: var(--cor-secundaria) !important;
+            background-color: rgba(220, 38, 38, 0.2);
+        }
+        
+        /* Carrossel: Imagem sempre bem ajustada */
+        .carousel-item {
+            position: relative;
+        }
+        
+        .carousel-item img {
+            filter: brightness(0.7);
+            height: 450px;
+            object-fit: cover;
+        }
+        
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            padding: 20px;
+            bottom: 30px;
+            left: 10%;
+            right: 10%;
+        }
+        
+        @media (max-width: 768px) {
+             .carousel-item img {
+                height: 300px;
+            }
+            
+            .carousel-caption {
+                bottom: 10px;
+                left: 5%;
+                right: 5%;
+                padding: 10px;
+            }
+        }
+        
+        /* ==================== 5. CSS GRID: FILAS DE APOSTA ==================== */
+        .filas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .fila-item {
+            background: linear-gradient(145deg, #0c1322, #151f33);
+            border-radius: 12px;
+            border: 2px solid var(--cor-secundaria);
+            box-shadow: var(--sombra-glow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .fila-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradiente-fogo);
+        }
+        
+        .fila-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6), 0 0 20px rgba(220, 38, 38, 0.8);
+        }
+        
+        .queue-count {
+            background: var(--gradiente-fogo);
+            box-shadow: 0 0 15px rgba(220, 38, 38, 0.8);
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            border: 3px solid white;
+        }
+        
+        .btn-fight {
+            background: var(--gradiente-fogo);
+            border: none;
+            font-weight: 900;
+            letter-spacing: 1px;
+            padding: 10px 25px;
+            border-radius: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.4);
+        }
+        
+        .btn-fight:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(220, 38, 38, 0.6);
+        }
+        
+        /* ==================== 6. FORMULÁRIO E INPUTS ==================== */
+        .form-control, .form-select {
+            background-color: #1a2233;
+            color: var(--cor-primaria);
+            border: 1px solid #475569;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            background-color: #1a2233;
+            color: var(--cor-primaria);
+            border-color: var(--cor-secundaria);
+            box-shadow: 0 0 0 0.25rem rgba(220, 38, 38, 0.5);
+        }
+        
+        .input-group-text {
+            background-color: #2d3748;
+            border: 1px solid #475569;
+            color: var(--cor-primaria);
+        }
+
+        /* Iframe para Conteúdo (Vídeos/Anúncios) */
+        .iframe-container {
+            border: 5px double var(--cor-ouro);
+            background-color: #000;
+            padding: 10px;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .iframe-container::before {
+            content: 'PATROCINADOR';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--gradiente-fogo);
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            z-index: 10;
+        }
+        
+        /* ==================== 7. ANIMAÇÕES E EFEITOS ==================== */
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 10px rgba(220, 38, 38, 0.7); }
+            50% { box-shadow: 0 0 20px rgba(220, 38, 38, 0.9); }
+            100% { box-shadow: 0 0 10px rgba(220, 38, 38, 0.7); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* ==================== 8. NOTIFICAÇÕES ==================== */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1060;
+            max-width: 350px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            animation: slideInRight 0.5s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .notification-success {
+            border-left: 5px solid var(--cor-sucesso);
+        }
+        
+        .notification-error {
+            border-left: 5px solid var(--cor-secundaria);
+        }
+        
+        .notification-info {
+            border-left: 5px solid var(--cor-ouro);
+        }
+        
+        /* ==================== 9. BOTÕES E LINKS ==================== */
+        .btn-premium {
+            background: var(--gradiente-fogo);
+            color: white;
+            font-weight: bold;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.4);
+        }
+        
+        .btn-premium:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(220, 38, 38, 0.6);
+            color: white;
+        }
+        
+        .link-personalizado {
+            color: var(--cor-ouro);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .link-personalizado:hover {
+            color: var(--cor-secundaria);
+            text-decoration: none;
+        }
+        
+        .link-personalizado::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradiente-fogo);
+            transition: width 0.3s;
+        }
+        
+        .link-personalizado:hover::after {
+            width: 100%;
+        }
+        
+        /* ==================== 10. ESTATÍSTICAS E DADOS ==================== */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--cor-secundaria);
+            box-shadow: var(--sombra-glow);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: var(--gradiente-fogo);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* ==================== 11. RESPONSIVIDADE ==================== */
+        @media (max-width: 576px) {
+            .filas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .notification {
+                max-width: calc(100vw - 40px);
+                left: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <script>
+        // Dados do site
+        let queues = {
+            '1v1': { count: 0, mode: 'CS - Solo', minBet: 2.00, totalBet: 0 },
+            '2v2': { count: 0, mode: 'CS - Dupla', minBet: 2.00, totalBet: 0 },
+            '3v3': { count: 0, mode: 'CS - Trio', minBet: 2.00, totalBet: 0 },
+            '4v4': { count: 0, mode: 'CS - Esquadrão', minBet: 2.00, totalBet: 0 }
+        };
+        
+        let stats = {
+            totalPlayers: 1247,
+            matchesPlayed: 568,
+            totalPrize: 12450.75,
+            activeQueues: 0
+        };
+
+        // Função para calcular taxa administrativa
+        function calculateAdminFee(betValue) {
+            const MIN_BET = 2.00;
+            const BASE_FEE = 0.10;
+            const INCREMENT_AMOUNT = 2.00;
+            const FEE_INCREASE = 0.10;
+            const excessAmount = Math.max(0, betValue - MIN_BET);
+            const increments = Math.floor(excessAmount / INCREMENT_AMOUNT);
+            const finalFee = BASE_FEE + (increments * FEE_INCREASE);
+            return parseFloat(finalFee.toFixed(2));
+        }
+
+        // Sistema de notificações melhorado
+        function showNotification(message, type = 'info', duration = 5000) {
+            // Remove notificações anteriores
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(notif => {
+                notif.remove();
+            });
+            
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type} fade-in`;
+            notification.innerHTML = `
+                <div class="d-flex align-items-center p-3 bg-dark text-white">
+                    <div class="me-3">
+                        ${type === 'success' ? '<i class="fas fa-check-circle text-success fs-4"></i>' : ''}
+                        ${type === 'error' ? '<i class="fas fa-exclamation-circle text-danger fs-4"></i>' : ''}
+                        ${type === 'info' ? '<i class="fas fa-info-circle text-warning fs-4"></i>' : ''}
+                    </div>
+                    <div class="flex-grow-1">
+                        <strong>${type === 'error' ? 'Erro' : type === 'success' ? 'Sucesso' : 'Informação'}</strong>
+                        <div class="small">${message}</div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" onclick="this.parentElement.parentElement.remove()"></button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove automaticamente após o tempo definido
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, duration);
+        }
+
+        // Navegação entre seções
+        function navegar(hash) {
+            const targetHash = hash || window.location.hash || '#inicio';
+            const pageId = targetHash.substring(1);
+
+            // Esconde todas as seções
+            document.querySelectorAll('main section').forEach(section => {
+                section.classList.add('d-none');
+            });
+
+            // Mostra a seção alvo
+            const targetElement = document.getElementById(pageId);
+            if (targetElement) {
+                targetElement.classList.remove('d-none');
+            }
+
+            // Atualiza navegação ativa
+            document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === targetHash) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Renderiza filas se necessário
+            if (targetHash === '#como-apostar') {
+                renderQueues();
+                updateStats();
+            }
+            
+            // Atualiza estatísticas na página inicial
+            if (targetHash === '#inicio') {
+                updateStats();
+            }
+        }
+
+        // Atualiza estatísticas
+        function updateStats() {
+            stats.activeQueues = Object.values(queues).reduce((sum, queue) => sum + queue.count, 0);
+            
+            document.querySelectorAll('.stat-total-players').forEach(el => {
+                el.textContent = stats.totalPlayers.toLocaleString('pt-BR');
+            });
+            
+            document.querySelectorAll('.stat-matches-played').forEach(el => {
+                el.textContent = stats.matchesPlayed.toLocaleString('pt-BR');
+            });
+            
+            document.querySelectorAll('.stat-total-prize').forEach(el => {
+                el.textContent = 'R$ ' + stats.totalPrize.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+            });
+            
+            document.querySelectorAll('.stat-active-queues').forEach(el => {
+                el.textContent = stats.activeQueues;
+            });
+        }
+
+        // Renderiza as filas de apostas
+        function renderQueues() {
+            const container = document.getElementById('filas-container');
+            if (!container) return;
+
+            container.innerHTML = Object.keys(queues).map(mode => {
+                const item = queues[mode];
+                return `
+                    <div class="fila-item p-4 d-flex flex-column align-items-center justify-content-center">
+                        <span class="badge-premium">${item.mode}</span>
+                        <h5 class="fw-bold text-light mb-2">${mode.toUpperCase()}</h5>
+                        <p class="text-sm text-secondary mb-3">Aposta mínima: R$ ${item.minBet.toFixed(2)}</p>
+                        <div id="queue-count-${mode}" class="queue-count text-white mb-3 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px; border-radius: 50%;">
+                            ${item.count}
+                        </div>
+                        
+                        <div class="w-100 mb-3">
+                            <div class="input-group">
+                                <span class="input-group-text">R$</span>
+                                <input type="number" id="bet-input-${mode}" placeholder="Valor da aposta" value="${item.minBet.toFixed(2)}" min="${item.minBet}" step="0.01" 
+                                       oninput="updateBetTotal('${mode}')" 
+                                       class="form-control text-center">
+                            </div>
+                        </div>
+                        
+                        <p class="text-xs text-secondary mb-2 text-center">Custo Total: <span id="total-cost-${mode}" class="text-warning fw-bold">R$ ${(item.minBet + calculateAdminFee(item.minBet)).toFixed(2)}</span></p>
+
+                        <button onclick="joinQueue('${mode}')" class="btn btn-fight fw-bold mt-2">
+                            <i class="fas fa-fist-raised me-2"></i> ENTRAR NA FILA
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            
+            // Atualiza totais iniciais
+            Object.keys(queues).forEach(mode => updateBetTotal(mode));
+        }
+        
+        // Atualiza o total da aposta incluindo taxas
+        function updateBetTotal(mode) {
+            const inputElement = document.getElementById(`bet-input-${mode}`);
+            const outputElement = document.getElementById(`total-cost-${mode}`);
+            if (!inputElement || !outputElement) return;
+
+            const betValue = parseFloat(inputElement.value);
+            const minWager = queues[mode].minBet;
+            
+            if (isNaN(betValue) || betValue < minWager) {
+                outputElement.innerHTML = `<span class="text-danger">Mínimo: R$ ${minWager.toFixed(2)}</span>`;
+                return;
+            }
+
+            const currentAdminFee = calculateAdminFee(betValue);
+            const totalCost = betValue + currentAdminFee;
+
+            outputElement.innerHTML = `R$ ${totalCost.toFixed(2)} <small class="text-secondary">(Taxa: R$ ${currentAdminFee.toFixed(2)})</small>`;
+        }
+        
+        // Entrar na fila de apostas
+        function joinQueue(mode) {
+            const inputElement = document.getElementById(`bet-input-${mode}`);
+            const betValue = parseFloat(inputElement.value);
+            const minWager = queues[mode].minBet;
+
+            if (isNaN(betValue) || betValue < minWager) {
+                inputElement.value = minWager.toFixed(2);
+                showNotification(`Aposta mínima é de R$ ${minWager.toFixed(2)}.`, 'error');
+                updateBetTotal(mode);
+                return;
+            }
+
+            const currentAdminFee = calculateAdminFee(betValue);
+            const totalCost = betValue + currentAdminFee;
+            
+            queues[mode].count++;
+            queues[mode].totalBet += betValue;
+            document.getElementById(`queue-count-${mode}`).innerText = queues[mode].count;
+            
+            // Adiciona efeito visual à contagem
+            const countElement = document.getElementById(`queue-count-${mode}`);
+            countElement.classList.add('pulse-glow');
+            setTimeout(() => {
+                countElement.classList.remove('pulse-glow');
+            }, 2000);
+
+            const totalCostFormatted = totalCost.toFixed(2);
+            const feeFormatted = currentAdminFee.toFixed(2);
+
+            if (queues[mode].count >= 3) {
+                const avgBet = (queues[mode].totalBet / queues[mode].count).toFixed(2);
+                setTimeout(() => {
+                    if (queues[mode].count > 0) {
+                        // Atualiza estatísticas
+                        stats.matchesPlayed++;
+                        stats.totalPrize += queues[mode].totalBet * 2; // Aposta total de ambos os times
+                        
+                        queues[mode].count = 0;
+                        queues[mode].totalBet = 0;
+                        renderQueues();
+                        updateStats();
+                        showNotification(`PARTIDA INICIADA! Administrador mediador no chat. Boa sorte!`, 'success');
+                    }
+                }, 5000);
+                
+                showNotification(`FILA ${mode.toUpperCase()} COMPLETA! Partida iniciando em 5 segundos...`, 'success');
+            } else {
+                showNotification(`Você entrou na fila ${mode.toUpperCase()}! Total: R$ ${totalCostFormatted}. Aguardando oponentes...`, 'info');
+            }
+            
+            inputElement.value = betValue.toFixed(2);
+            updateBetTotal(mode);
+            updateStats();
+        }
+
+        // Funções de máscara e validação
+        function applyCpfMask(input) {
+            let value = input.value.replace(/\D/g, ''); 
+            if (value.length > 11) value = value.substring(0, 11);
+            value = value.replace(/(\d{3})(\d)/, '$1.$2'); 
+            value = value.replace(/(\d{3})(\d)/, '$1.$2'); 
+            value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            input.value = value;
+        }
+
+        function validateCPF(cpf) {
+            cpf = cpf.replace(/[^\d]/g, '');
+            if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
+            
+            let sum = 0, remainder;
+            for (let i = 1; i <= 9; i++) sum = sum + parseInt(cpf.substring(i - 1, i)) * (11 - i);
+            remainder = (sum * 10) % 11;
+            if ((remainder === 10) || (remainder === 11)) remainder = 0;
+            if (remainder !== parseInt(cpf.substring(9, 10))) return false;
+
+            sum = 0;
+            for (let i = 1; i <= 10; i++) sum = sum + parseInt(cpf.substring(i - 1, i)) * (12 - i);
+            remainder = (sum * 10) % 11;
+            if ((remainder === 10) || (remainder === 11)) remainder = 0;
+            if (remainder !== parseInt(cpf.substring(10, 11))) return false;
+
+            return true;
+        }
+
+        function applyPhoneMask(input) {
+            let value = input.value.replace(/\D/g, '');
+            if (value.length > 11) value = value.substring(0, 11);
+            value = value.replace(/^(\d{2})(\d)/g, '($1) $2');
+            value = value.replace(/(\d)(\d{4})$/, '$1-$2');
+            input.value = value;
+        }
+
+        function validatePhone(phone) {
+            phone = phone.replace(/[^\d]/g, '');
+            return phone.length >= 10 && phone.length <= 11;
+        }
+
+        // Validação do formulário
+        function validateForm(event) {
+            event.preventDefault();
+
+            const form = document.getElementById('bet-form');
+            const nome = form.querySelector('#nome').value.trim();
+            const cpfInput = form.querySelector('#cpf');
+            const telefoneInput = form.querySelector('#telefone');
+            const betMode = form.querySelector('#betMode').value;
+            const betValue = parseFloat(form.querySelector('#betValue').value);
+            
+            let isValid = true;
+            let errorMessage = '';
+
+            // Limpa feedback de erro anterior
+            document.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+            
+            if (nome.length < 3) {
+                errorMessage += 'Nome deve ter no mínimo 3 caracteres. ';
+                form.querySelector('#nome').classList.add('is-invalid');
+                isValid = false;
+            }
+
+            if (!validateCPF(cpfInput.value)) {
+                errorMessage += 'CPF inválido. ';
+                cpfInput.classList.add('is-invalid');
+                isValid = false;
+            } 
+
+            if (!validatePhone(telefoneInput.value)) {
+                errorMessage += 'Telefone inválido ou incompleto. ';
+                telefoneInput.classList.add('is-invalid');
+                isValid = false;
+            } 
+
+            if (isNaN(betValue) || betValue < 2.00) {
+                errorMessage += 'A aposta mínima é R$ 2,00. ';
+                form.querySelector('#betValue').classList.add('is-invalid');
+                isValid = false;
+            }
+            
+            if (betMode === '') {
+                errorMessage += 'Selecione um Modo de Aposta. ';
+                form.querySelector('#betMode').classList.add('is-invalid');
+                isValid = false;
+            }
+
+            if (isValid) {
+                showNotification('Pré-registro realizado com sucesso! Agora entre na fila para começar a apostar.', 'success');
+                // Aqui você poderia enviar os dados para um servidor
+            } else {
+                showNotification('Erro no formulário: ' + errorMessage, 'error');
+            }
+        }
+        
+        // Inicialização
+        window.addEventListener('hashchange', () => navegar(window.location.hash));
+        window.addEventListener('load', () => {
+            navegar(window.location.hash);
+            updateStats();
+        });
+    </script>
+    
+    <header id="topo" class="bg-dark text-white shadow-lg border-bottom border-4 border-danger position-relative">
+        <div class="container py-4 d-flex flex-column align-items-center position-relative">
+            <div class="mb-3">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-fire text-danger fs-1 me-3"></i>
+                    <div>
+                        <h1 class="h2 mb-0 fw-bold">HFF GAMERS</h1>
+                        <p class="text-secondary mb-0 text-uppercase" style="letter-spacing: 3px; font-size: 0.8rem;">Free Fire Betting Arena</p>
+                    </div>
+                </div>
+            </div>
+            <p class="text-light mt-2 text-center">O Portal Exclusivo de Apostas em Contra Squad</p>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <button class="navbar-toggler border-danger" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNavDropdown">
+                <ul class="navbar-nav">
+                    <li class="nav-item mx-2">
+                        <a class="nav-link" href="#inicio" onclick="navegar('#inicio')">
+                            <i class="fas fa-home me-1"></i> INÍCIO
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link" href="#jogos" onclick="navegar('#jogos')">
+                            <i class="fas fa-gamepad me-1"></i> FREE FIRE
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown mx-2">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-trophy me-1"></i> APOSTAS CS
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                            <li><a class="dropdown-item" href="#como-apostar" onclick="navegar('#como-apostar')">
+                                <i class="fas fa-users me-2"></i> Entrar na Fila
+                            </a></li>
+                            <li><a class="dropdown-item" href="#como-apostar" onclick="navegar('#como-apostar')">
+                                <i class="fas fa-book me-2"></i> Regras e Taxas
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">
+                                <i class="fas fa-chart-line me-2"></i> Ranking Semanal (Em breve)
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5 flex-grow-1">
+        
+        <section id="inicio" class="content-card p-4 p-md-5 fade-in">
+            <h2 class="title-glow pb-3 mb-4 text-center text-uppercase">🔥 HFF GAMERS: Sua Arena de Apostas Free Fire</h2>
+            
+            <!-- Estatísticas -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number stat-total-players">1.247</div>
+                    <div class="stat-label">Jogadores Ativos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number stat-matches-played">568</div>
+                    <div class="stat-label">Partidas Realizadas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number stat-total-prize">R$ 12.450,75</div>
+                    <div class="stat-label">Em Prêmios Distribuídos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number stat-active-queues">0</div>
+                    <div class="stat-label">Filas Ativas Agora</div>
+                </div>
+            </div>
+            
+            <div id="ffCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#ffCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#ffCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#ffCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+                <div class="carousel-inner rounded-3 shadow-lg border border-dark">
+                    <div class="carousel-item active">
+                        <img src="img/ff.jpg" class="d-block w-100" alt="Equipe Free Fire">
+                        <div class="carousel-caption">
+                            <h5 class="text-warning fw-bold">Contra Squad: A Batalha Tática</h5>
+                            <p class="text-white">Nosso foco é o modo CS - a ação é rápida e a recompensa é imediata.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/skins.jpg" class="d-block w-100" alt="Skins Free Fire">
+                        <div class="carousel-caption">
+                            <h5 class="text-warning fw-bold">Analise os Jogadores</h5>
+                            <p class="text-white">O desempenho individual dita o resultado em duelos 1v1 ou esquadrão.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/mapa.jpg" class="d-block w-100" alt="Mapa Free Fire">
+                        <div class="carousel-caption">
+                            <h5 class="text-warning fw-bold">Mediação Segura</h5>
+                            <p class="text-white">Transparência garantida: Todas as apostas são mediadas por administradores.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#ffCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#ffCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h3 class="text-light border-bottom border-secondary pb-2 mb-3">
+                        <i class="fas fa-play-circle me-2 text-danger"></i> Destaque: Free Fire Competitivo
+                    </h3>
+                    <div class="ratio ratio-16x9 mb-4 rounded-3 shadow-lg border border-dark overflow-hidden">
+                        <iframe src="https://www.youtube.com/embed/6XvS_mO-5vY" title="Vídeo de destaque Free Fire" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h3 class="text-light border-bottom border-secondary pb-2 mb-3">
+                        <i class="fas fa-bullseye me-2 text-warning"></i> Nosso Propósito
+                    </h3>
+                    <div class="p-4 rounded-3 shadow-sm h-100 d-flex flex-column justify-content-between" style="background-color: var(--cor-fundo-escuro); border-left: 5px solid var(--cor-secundaria);">
+                        <p class="mb-4">
+                            Nascemos do competitivo! <span class="text-warning fw-bold">HFF GAMERS</span> é a sua arena exclusiva para monetizar sua habilidade no Free Fire. Somos 100% focados no <span class="text-danger fw-bold">Contra Squad (CS)</span>, o modo que realmente testa sua mira e estratégia tática.
+                        </p>
+                        <div class="mt-auto">
+                            <a href="#como-apostar" onclick="navegar('#como-apostar')" class="btn btn-premium w-100 py-3 fw-bold">
+                                <i class="fas fa-arrow-right me-2"></i> ENTRAR NA ZONA DE COMBATE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="jogos" class="d-none content-card p-4 p-md-5 fade-in">
+            <h2 class="title-glow border-bottom border-danger pb-3 mb-4 text-center text-uppercase">Estratégia e Análise em Contra Squad</h2>
+            
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <article class="p-4 rounded-3 shadow-lg mb-4 border-start border-4 border-warning" style="background-color: #151a25;">
+                        <h3 class="text-danger mb-2 fw-bold">
+                            <i class="fas fa-chess me-2"></i> Contra Squad: Domine a Economia de Rounds
+                        </h3>
+                        <p class="texto-principal text-light">
+                            O modo <span class="text-warning fw-bold">Contra Squad (CS)</span> exige mais do que apenas mira: exige <span class="text-warning fw-bold">gestão de recursos</span>. As apostas mais inteligentes consideram a capacidade do time de fazer "rounds econômicos" e garantir as armas certas nos momentos decisivos. Aposta-se na consistência e na estratégia de compra, não apenas na sorte.
+                        </p>
+                        <div class="mt-3 p-3 rounded bg-dark">
+                            <h5 class="text-warning mb-2">
+                                <i class="fas fa-lightbulb me-2"></i> Dica Profissional:
+                            </h5>
+                            <p class="mb-0 text-light">Analise o histórico de compras do oponente nas partidas anteriores para prever sua estratégia.</p>
+                        </div>
+                    </article>
+
+                    <h3 class="text-light mt-4 mb-3 border-bottom border-secondary pb-2">
+                        <i class="fas fa-chart-line me-2 text-info"></i> Recursos de Análise Profissional
+                    </h3>
+                    <div class="bg-dark p-4 rounded-3 shadow-sm border border-secondary">
+                        <ul class="list-unstyled">
+                            <li class="mb-3 p-2 rounded bg-dark bg-opacity-50">
+                                <a href="https://liquipedia.net/freefire" target="_blank" class="link-personalizado d-flex align-items-center">
+                                    <i class="fas fa-external-link-alt me-2"></i>
+                                    <div>
+                                        <strong>Liquipedia Free Fire</strong>
+                                        <div class="small text-secondary">Base de dados completa de resultados e jogadores profissionais.</div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li class="p-2 rounded bg-dark bg-opacity-50">
+                                <a href="https://escharts.com/" target="_blank" class="link-personalizado d-flex align-items-center">
+                                    <i class="fas fa-external-link-alt me-2"></i>
+                                    <div>
+                                        <strong>Esports Charts</strong>
+                                        <div class="small text-secondary">Métricas de audiência e popularidade (indicador de relevância do torneio).</div>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="iframe-container text-center h-100">
+                        <h4 class="text-warning mb-3 fw-bold text-uppercase">
+                            <i class="fas fa-crown me-2"></i> Área de Patrocínio Elite
+                        </h4>
+                        <div class="ratio ratio-1x1 mx-auto" style="max-height: 250px;">
+                            <div class="d-flex align-items-center justify-content-center h-100 bg-dark rounded">
+                                <div class="text-center p-3">
+                                    <i class="fas fa-ad text-warning fs-1 mb-3"></i>
+                                    <h5 class="text-light">Seu Anúncio Aqui</h5>
+                                    <p class="text-secondary small">Alcance milhares de jogadores de Free Fire!</p>
+                                    <button class="btn btn-sm btn-outline-warning">Contatar</button>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-secondary mt-2"><small>Patrocine e aumente sua visibilidade na comunidade gamer</small></p>
+                    </div>
+                    
+                    <div class="mt-4 p-3 rounded-3 bg-dark border border-warning">
+                        <h5 class="text-warning mb-3">
+                            <i class="fas fa-shield-alt me-2"></i> Segurança em Primeiro Lugar
+                        </h5>
+                        <ul class="list-unstyled small text-light">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Todas as partidas são mediadas</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Sistema anti-fraude ativo</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Pagamentos rápidos e seguros</li>
+                            <li><i class="fas fa-check text-success me-2"></i> Suporte 24/7 para dúvidas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="como-apostar" class="d-none content-card p-4 p-md-5 fade-in">
+            <h2 class="title-glow border-bottom border-danger pb-3 mb-4 text-center text-uppercase">Entre na Fila de Apostas Mediadas</h2>
+            
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <h3 class="text-light mb-4 border-bottom border-secondary pb-2">
+                        <i class="fas fa-user-check me-2 text-success"></i> 1. Pré-Registro Rápido (Segurança)
+                    </h3>
+
+                    <div class="p-4 rounded-3 shadow-lg border border-warning" style="background-color: #151a25;">
+                        <h4 class="text-warning mb-3 d-flex align-items-center">
+                            <i class="fas fa-id-card me-2"></i>
+                            Seus Dados e Aposta
+                        </h4>
+                        
+                        <form id="bet-form" action="/process-bet" method="POST" onsubmit="validateForm(event)" name="betRegistration">
+                            <div class="mb-3">
+                                <label for="nome" class="form-label">Nome de Usuário *</label>
+                                <input type="text" class="form-control" id="nome" name="nome" required minlength="3" placeholder="Seu nickname no Free Fire">
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="cpf" class="form-label">CPF *</label>
+                                    <input type="text" class="form-control" id="cpf" name="cpf" required maxlength="14" oninput="applyCpfMask(this)" placeholder="000.000.000-00">
+                                    <div class="invalid-feedback">CPF inválido.</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="telefone" class="form-label">Telefone *</label>
+                                    <input type="tel" class="form-control" id="telefone" name="telefone" required maxlength="15" oninput="applyPhoneMask(this)" placeholder="(00) 00000-0000">
+                                    <div class="invalid-feedback">Telefone inválido.</div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="betMode" class="form-label">Modo de Aposta *</label>
+                                    <select class="form-select" id="betMode" name="betMode" required>
+                                        <option value="">Selecione...</option>
+                                        <option value="1v1">CS - Solo (1v1)</option>
+                                        <option value="2v2">CS - Dupla (2v2)</option>
+                                        <option value="3v3">CS - Trio (3v3)</option>
+                                        <option value="4v4">CS - Esquadrão (4v4)</option>
+                                    </select>
+                                    <div class="invalid-feedback">Selecione um modo.</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="betValue" class="form-label">Valor da Aposta (R$ 2,00 min.) *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">R$</span>
+                                        <input type="number" class="form-control" id="betValue" name="betValue" required min="2.00" step="0.01" value="2.00" oninput="document.getElementById('total-bet-display').textContent = (parseFloat(this.value) + calculateAdminFee(parseFloat(this.value) || 0)).toFixed(2)">
+                                    </div>
+                                    <div class="form-text mt-1">Total (aposta + taxa): <span id="total-bet-display" class="text-warning fw-bold">2.10</span></div>
+                                    <div class="invalid-feedback">Aposta mínima é R$ 2,00.</div>
+                                </div>
+                            </div>
+                            
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-premium btn-lg mt-3 fw-bold">
+                                    <i class="fas fa-check-circle me-2"></i> VALIDAR DADOS
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <h3 class="text-light mb-4 border-bottom border-danger pb-2">
+                        <i class="fas fa-users me-2 text-danger"></i> 2. Filas de Apostas Contra Squad
+                    </h3>
+                    <p class="text-secondary mb-4">
+                        <i class="fas fa-info-circle me-1"></i> Selecione seu modo, insira o valor e clique em <strong>ENTRAR NA FILA</strong>
+                    </p>
+
+                    <div id="filas-container" class="filas-grid">
+                        <!-- As filas serão renderizadas aqui pelo JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 pt-3 border-top border-secondary">
+                <h3 class="text-light mb-4 title-glow text-uppercase">
+                    <i class="fas fa-graduation-cap me-2"></i> Estratégias de Vitória no CS
+                </h3>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 bg-dark h-100 border border-secondary">
+                            <h5 class="text-warning mb-3">
+                                <i class="fas fa-chart-pie me-2"></i> Gerenciamento de Risco e Banca
+                            </h5>
+                            <p class="text-light mb-0">
+                                Defina um limite de perda diário. No CS, o gerenciamento de banca é a sua maior arma fora do jogo. Não tente recuperar perdas imediatamente - mantenha a calma e siga sua estratégia.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 bg-dark h-100 border border-secondary">
+                            <h5 class="text-warning mb-3">
+                                <i class="fas fa-fire me-2"></i> Análise de Formato (Hot & Cold)
+                            </h5>
+                            <p class="text-light mb-0">
+                                Verifique os últimos 5 jogos do seu oponente na fila. Se ele estiver numa "streak" de 3 vitórias, pode ser um risco alto. Se estiver numa "streak" de derrotas, pode ser uma oportunidade.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="suporte-footer" class="bg-dark mt-auto p-4 border-top border-4 border-danger">
+        <div class="container text-center">
+            <div class="mb-3 pt-3 border-top border-secondary">
+                <p class="fs-6 fw-bold text-danger mb-2">
+                    <i class="fas fa-headset me-2"></i> Suporte e Contato Imediato
+                </p>
+                <div class="d-flex flex-column flex-sm-row justify-content-center align-items-center">
+                    <a href="https://wa.me/5568992453129" target="_blank" class="link-personalizado text-success d-flex align-items-center me-3 mb-2 mb-sm-0">
+                        <i class="fab fa-whatsapp fs-5 me-2"></i> WhatsApp: <span class="text-white ms-1">55 68 99245-3129</span>
+                    </a>
+                    <a href="https://instagram.com/apgamers1" target="_blank" class="link-personalizado text-info d-flex align-items-center">
+                        <i class="fab fa-instagram fs-5 me-2"></i> Instagram: <span class="text-white ms-1">@apgamers1</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-4 mb-3 p-3 rounded-3" style="background-color: #1a2233;">
+                <h4 class="fs-5 fw-bolder text-warning mb-2">
+                    <i class="fas fa-exclamation-triangle me-2"></i> Termos de Responsabilidade
+                </h4>
+                <p class="text-xs text-secondary mb-0">
+                    A HFF GAMERS atua apenas como mediadora. Ao participar, você declara ter 18 anos ou mais e aceita o risco. Aposte com responsabilidade!
+                </p>
+            </div>
+
+            <p class="text-sm text-secondary mt-3">&copy; 2024 HFF GAMERS - Todos os direitos reservados.</p>
+            <h6 class="text-xs text-secondary mt-2">
+                <i class="fas fa-dice me-1"></i> Jogue com moderação.
+            </h6>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
